@@ -134,4 +134,17 @@ function acknowledgeAndOpenTelegram(){const username=document.getElementById("us
 function openLogin(){document.getElementById("loginModal").classList.add("show")}function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
 function googleSetupMessage(){document.getElementById("googleHelp").textContent="ការចូល Google ពិតប្រាកដមិនទាន់បានភ្ជាប់ទេ។ ត្រូវកំណត់ Google OAuth Client ID និង Server ផ្ទៀងផ្ទាត់ជាមុន។"}
 document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{let h=a.getAttribute('href');if(!h||h.startsWith('#')||a.target==='_blank')return;e.preventDefault();document.getElementById('pageLoader').classList.add('show');setTimeout(()=>location.href=h,850)}));
+<div id="qrPopup" class="qr-popup">
+    <div class="qr-box">
+        <span id="closeQr">&times;</span>
+
+        <h2>Scan QR to Pay</h2>
+
+        <img src="images/qr.png" alt="QR Code">
+
+        <p id="timer">15:00</p>
+
+        <button id="paidBtn">I've Paid</button>
+    </div>
+</div>
 </script></body></html>
