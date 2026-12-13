@@ -128,13 +128,91 @@ async function verifyRobloxUser(){
     status.textContent="មិនអាចផ្ទៀងផ្ទាត់បាន៖ "+(error.message||"មានបញ្ហាក្នុងការតភ្ជាប់។");
   }finally{btn.disabled=false;btn.textContent="🔎 ឆែកឈ្មោះ Roblox";}
 }
-function showPaymentQR(){const username=document.getElementById("username").value.trim();if(!verifiedRobloxUser||verifiedRobloxUser.name.toLowerCase()!==username.toLowerCase()){alert("សូមឆែក Roblox Username ឱ្យបានជោគជ័យជាមុនសិន។");document.getElementById("verifyUserBtn").focus();return}if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");return}document.getElementById("qrAmount").textContent=selected.price;document.getElementById("qrUser").textContent=username;document.getElementById("qrArea").hidden=false;document.getElementById("qrArea").scrollIntoView({behavior:"smooth",block:"center"})}
-function showTelegramNotice(){document.getElementById("stepTelegram").hidden=false;document.getElementById("stepTelegram").scrollIntoView({behavior:"smooth",block:"center"})}
-function acknowledgeAndOpenTelegram(){const username=document.getElementById("username").value.trim();if(!username||!selected)return;const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux។\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${verifiedRobloxUser.name}\nRoblox Display Name៖ ${verifiedRobloxUser.displayName}\nRoblox User ID៖ ${verifiedRobloxUser.id}\n\nខ្ញុំនឹងភ្ជាប់រូបវិក្កយបត្រក្នុង Chat នេះ។`;document.getElementById("pageLoader").classList.add("show");setTimeout(()=>{window.location.href=TELEGRAM_LINK+"?text="+encodeURIComponent(message)},850)}
-function openLogin(){document.getElementById("loginModal").classList.add("show")}function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
-function googleSetupMessage(){document.getElementById("googleHelp").textContent="ការចូល Google ពិតប្រាកដមិនទាន់បានភ្ជាប់ទេ។ ត្រូវកំណត់ Google OAuth Client ID និង Server ផ្ទៀងផ្ទាត់ជាមុន។"}
-document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{let h=a.getAttribute('href');if(!h||h.startsWith('#')||a.target==='_blank')return;e.preventDefault();document.getElementById('pageLoader').classList.add('show');setTimeout(()=>location.href=h,850)}));
-<div id="qrPopup" class="qr-popup">
+function showPaymentQR(){
+
+    const username = document.getElementById("username").value.trim();
+
+    if(!verifiedRobloxUser || verifiedRobloxUser.name.toLowerCase() !== username.toLowerCase()){
+        alert("សូមឆែក Roblox Username ឱ្យបានជោគជ័យជាមុនសិន។");
+        document.getElementById("verifyUserBtn").focus();
+        return;
+    }
+
+    if(!selected){
+        alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");
+        return;
+    }
+
+    document.getElementById("popupPrice").textContent = selected.price;
+
+    document.getElementById("paymentPopup").classList.add("show");
+}
+
+function closePaymentPopup(){
+    document.getElementById("paymentPopup").classList.remove("show");
+}
+
+function showTelegramNotice(){
+    document.getElementById("stepTelegram").hidden = false;
+    document.getElementById("stepTelegram").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+
+function acknowledgeAndOpenTelegram(){
+
+    const username = document.getElementById("username").value.trim();
+
+    if(!username || !selected) return;
+
+    const message =
+`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux។
+
+កញ្ចប់៖ ${selected.robux}
+តម្លៃ៖ ${selected.price}
+
+Roblox Username៖ ${verifiedRobloxUser.name}
+Display Name៖ ${verifiedRobloxUser.displayName}
+User ID៖ ${verifiedRobloxUser.id}
+
+`;
+
+    document.getElementById("pageLoader").classList.add("show");
+
+    setTimeout(()=>{
+        window.location.href =
+        TELEGRAM_LINK + "?text=" + encodeURIComponent(message);
+    },850);
+}
+
+function openLogin(){
+    document.getElementById("loginModal").classList.add("show");
+}
+
+function closeLogin(){
+    document.getElementById("loginModal").classList.remove("show");
+}
+
+function googleSetupMessage(){
+    document.getElementById("googleHelp").textContent =
+    "ការចូល Google ពិតប្រាកដមិនទាន់បានភ្ជាប់ទេ។ ត្រូវកំណត់ Google OAuth Client ID និង Server ផ្ទៀងផ្ទាត់ជាមុន។";
+}
+
+document.querySelectorAll("a[href]").forEach(a=>{
+    a.addEventListener("click",e=>{
+        let h = a.getAttribute("href");
+        if(!h || h.startsWith("#") || a.target === "_blank") return;
+
+        e.preventDefault();
+
+        document.getElementById("pageLoader").classList.add("show");
+
+        setTimeout(()=>{
+            location.href = h;
+        },850);
+    });
+});<div id="qrPopup" class="qr-popup">
     <div class="qr-box">
         <span id="closeQr">&times;</span>
 
