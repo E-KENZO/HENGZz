@@ -63,7 +63,54 @@ input{display:block;width:100%;min-height:66px;padding:19px 18px;border-radius:1
 </main><footer style="text-align:center;color:#819f9e;padding:22px 12px;border-top:1px solid #204b4b;font-size:12px">© 2026 TONNY STORE · ROBLOX TOP UP</footer>
 <div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><button class="close" onclick="closeLogin()">✕</button><div class="gmark">G</div><h2>ចូលគណនី TONNY STORE</h2><p style="color:#b8d3cb">បន្តដោយប្រើគណនី Google របស់អ្នក</p><button class="google-button" onclick="googleSetupMessage()">🌐 &nbsp; Sign in with Google</button><p class="help" id="googleHelp">Google Sign-In ពិតប្រាកដត្រូវការកំណត់ OAuth Client ID និងការផ្ទៀងផ្ទាត់នៅ Server។ សូមកុំបញ្ចូលពាក្យសម្ងាត់ Google នៅក្នុងទម្រង់មិនផ្លូវការ។</p></div></div>
 <div class="loader" id="pageLoader"><div class="spinner"></div><span>កំពុងបន្ត...</span></div>
-<script>
+<!-- PAYMENT POPUP -->
+<div id="paymentPopup" class="payment-popup">
+
+    <div class="payment-sheet">
+
+        <span class="close-popup" onclick="closePaymentPopup()">✕</span>
+
+        <h2>KHQR Payment</h2>
+
+        <img src="payment-qr.png" class="payment-qr" alt="QR">
+
+        <h3 id="popupPrice">$0.00</h3>
+
+        <p>សូមស្កេន QR បង់ប្រាក់ រួចដាក់វិក្កយបត្រខាងក្រោម</p>
+
+        <label class="upload-box">
+
+            <input
+                type="file"
+                id="receiptFile"
+                accept="image/*"
+                hidden>
+
+            <div class="upload-content">
+
+                <div class="plus-icon">+</div>
+
+                <div>ចុចដាក់វិក្កយបត្រ</div>
+
+            </div>
+
+        </label>
+
+        <img id="receiptPreview" hidden>
+
+        <button
+            id="confirmPaymentBtn"
+            class="btn secondary"
+            disabled>
+
+            ✅ Confirm Payment
+
+        </button>
+
+    </div>
+
+</div>
+  <script>
 const PACKAGES=[
 {name:"send",robux:"10 Robux",price:"$0.10"},
 {name:"send",robux:"50 Robux",price:"$0.45"},
